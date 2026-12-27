@@ -1,0 +1,10 @@
+^\.github$
+^\.gitignore$
+^\.git$
+^README\.md$
+^tools/get_libs\.sh$
+^src/Makevars$
+^.*\.o$
+^.*\.so$
+^.*\.tar\.gz$
+^.*\.Rcheck$

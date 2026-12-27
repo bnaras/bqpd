@@ -1,0 +1,3 @@
+# The library needs nothing of the Fortran runtime: src/bqpd.c defines the few
+# output routines it calls.
+PKG_LIBS = "@BQPD_LIB@"

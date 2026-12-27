@@ -1,0 +1,34 @@
+Package: bqpd
+Type: Package
+Title: The Quadratic Programming Solver 'BQPD' for Other Packages
+Version: 1.0.0-1
+Date: 2026-12-26
+Authors@R: c(
+    person("Balasubramanian", "Narasimhan", role = c("aut", "cre", "cph"),
+           email = "naras@stanford.edu", comment = "R package"),
+    person("Roger", "Fletcher", role = "ctb",
+           comment = "Author of BQPD"),
+    person("Sven", "Leyffer", role = "ctb",
+           comment = "Publishes the compiled BQPD library"),
+    person("University of Dundee", role = "cph",
+           comment = "BQPD"),
+    person("Argonne National Laboratory", role = "cph",
+           comment = "BQPD")
+    )
+Description: Makes the compiled library of 'BQPD' callable from the C code of
+    other packages. 'BQPD', by Roger Fletcher, solves quadratic programs, also
+    those that are not convex, with a null-space active-set method: Fletcher
+    (2000) <doi:10.1007/s101070050113>. The package 'Uno' uses it, when it is
+    installed, for the subproblems of its sequential quadratic programming
+    presets. The source of 'BQPD' is not public; the compiled library is
+    distributed under the BSD 3-clause license and is included here for the
+    platforms of R.
+License: BSD_3_clause + file LICENSE
+Copyright: file inst/COPYRIGHTS
+URL: https://github.com/bnaras/bqpd
+BugReports: https://github.com/bnaras/bqpd/issues
+Suggests: tinytest
+Encoding: UTF-8
+NeedsCompilation: yes
+Config/roxygen2/markdown: TRUE
+Config/roxygen2/version: 8.1.2

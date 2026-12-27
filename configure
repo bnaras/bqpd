@@ -1,0 +1,42 @@
+#!/bin/sh
+#
+# configure for the bqpd R package: choose the compiled BQPD library to link.
+# That is the one in LIB_DIR, if given
+#
+#   R CMD INSTALL --configure-vars='LIB_DIR=<directory>' bqpd
+#
+# or else the one that comes with this package for the platform of R (tools/lib).
+# configure.win runs this file too.
+
+: ${R_HOME=`R RHOME`}
+if test -z "${R_HOME}"; then
+    echo "'R_HOME' could not be found!"
+    exit 1
+fi
+
+PLATFORM=`"${R_HOME}/bin/Rscript" -e 'cat(R.version$platform)'`
+case "${PLATFORM}" in
+    aarch64-apple-darwin*)  DIR=aarch64-apple-darwin ;;
+    x86_64-apple-darwin*)   DIR=x86_64-apple-darwin ;;
+    aarch64-*linux*)        DIR=aarch64-linux ;;
+    x86_64-*linux*)         DIR=x86_64-linux ;;
+    x86_64-*mingw32*)       DIR=x86_64-w64-mingw32 ;;
+    *)                      DIR=none ;;
+esac
+
+if test -n "${LIB_DIR}"; then
+    BQPD_LIB="${LIB_DIR}/libbqpd.a"
+    FOUND="${BQPD_LIB}"
+else
+    BQPD_LIB="../tools/lib/${DIR}/libbqpd.a"      # as seen from src/
+    FOUND="tools/lib/${DIR}/libbqpd.a"
+fi
+if test ! -f "${FOUND}"; then
+    echo "There is no compiled BQPD library for ${PLATFORM}: ${FOUND} not found."
+    echo "https://github.com/leyffer/BQPD_jll.jl/releases has builds for more platforms."
+    echo "Unpack one, and set LIB_DIR to the directory of its libbqpd.a."
+    exit 1
+fi
+echo "BQPD library: ${FOUND}"
+
+sed -e "s|@BQPD_LIB@|${BQPD_LIB}|" src/Makevars.in > src/Makevars
