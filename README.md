@@ -8,13 +8,17 @@ C code of other R packages.
 ## Installation
 
 ```r
-remotes::install_github("bnaras/bqpd")
+install.packages("bqpd", repos = "https://bnaras.r-universe.dev")
 ```
 
-This needs the usual tools for R packages with C code (Xcode command line tools on
-macOS, Rtools on Windows), but **no separate installation of BQPD**: the package
-includes the compiled library for macOS (arm64, x86_64), Linux (x86_64, aarch64;
-glibc and musl) and Windows (x86_64).
+**No separate installation of BQPD is needed**: the package includes the compiled
+library for macOS (arm64, x86_64), Linux (x86_64, aarch64; glibc and musl) and
+Windows (x86_64).
+
+The command above installs a ready-made package on macOS and Windows. To install
+from GitHub instead, with `remotes::install_github("bnaras/bqpd")`, you need the
+usual tools for R packages with C code (Xcode command line tools on macOS, Rtools
+on Windows).
 
 BQPD cannot be compiled from source, because its source is not public. For another
 platform, look for a compiled library among the
