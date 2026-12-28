@@ -2,7 +2,7 @@ Package: bqpd
 Type: Package
 Title: The Quadratic Programming Solver 'BQPD' for Other Packages
 Version: 1.0.0-1
-Date: 2026-12-26
+Date: 2026-12-27
 Authors@R: c(
     person("Balasubramanian", "Narasimhan", role = c("aut", "cre", "cph"),
            email = "naras@stanford.edu", comment = "R package"),
@@ -15,14 +15,16 @@ Authors@R: c(
     person("Argonne National Laboratory", role = "cph",
            comment = "BQPD")
     )
-Description: Makes the compiled library of 'BQPD' callable from the C code of
-    other packages. 'BQPD', by Roger Fletcher, solves quadratic programs, also
-    those that are not convex, with a null-space active-set method: Fletcher
-    (2000) <doi:10.1007/s101070050113>. The package 'Uno' uses it, when it is
-    installed, for the subproblems of its sequential quadratic programming
-    presets. The source of 'BQPD' is not public; the compiled library is
-    distributed under the BSD 3-clause license and is included here for the
-    platforms of R.
+Description: Makes the quadratic programming solver 'BQPD', by Roger Fletcher,
+    available to the C code of other packages. Nothing else needs to be
+    installed: the package includes the compiled 'BQPD' library for macOS
+    (arm64, x86_64), Linux (x86_64, aarch64) and Windows (x86_64). The source of
+    'BQPD' is not public, so it cannot be compiled from source; the compiled
+    library is distributed under the BSD 3-clause license. 'BQPD' solves
+    quadratic programs, also those that are not convex, with a null-space
+    active-set method: Fletcher (2000) <doi:10.1007/s101070050113>. There are no
+    R functions to call: once this package is installed, the package 'Uno' uses
+    it for its sequential quadratic programming presets, such as "filtersqp".
 License: BSD_3_clause + file LICENSE
 Copyright: file inst/COPYRIGHTS
 URL: https://github.com/bnaras/bqpd

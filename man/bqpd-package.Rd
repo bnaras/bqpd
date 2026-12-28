@@ -29,10 +29,15 @@ source of the package is a complete example.
 
 \section{The compiled library}{
 
-The source of BQPD is not public. The library comes from
-\url{https://github.com/leyffer/BQPD_jll.jl} and is distributed under the BSD
-3-clause license; see the file \code{LICENSE.BQPD} of this package. To use another
-build, install with \code{--configure-vars='LIB_DIR=<directory with libbqpd.a>'}.
+No separate installation of BQPD is needed: this package includes the compiled
+library for macOS (arm64, x86_64), Linux (x86_64, aarch64) and Windows
+(x86_64). The source of BQPD is not public, so it cannot be compiled from
+source. The library comes from \url{https://github.com/leyffer/BQPD_jll.jl} and is
+distributed under the BSD 3-clause license; see the file \code{LICENSE.BQPD} of this
+package. For another platform, look for a compiled library there, and install
+this package with
+\verb{R CMD INSTALL --configure-vars='LIB_DIR=/path/to/lib' bqpd}, where the path is
+the full path of the directory with \code{libbqpd.a}.
 }
 
 \examples{

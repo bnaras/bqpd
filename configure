@@ -32,9 +32,28 @@ else
     FOUND="tools/lib/${DIR}/libbqpd.a"
 fi
 if test ! -f "${FOUND}"; then
-    echo "There is no compiled BQPD library for ${PLATFORM}: ${FOUND} not found."
-    echo "https://github.com/leyffer/BQPD_jll.jl/releases has builds for more platforms."
-    echo "Unpack one, and set LIB_DIR to the directory of its libbqpd.a."
+    echo "-------------------------------- [bqpd] --------------------------------"
+    if test -n "${LIB_DIR}"; then
+        echo "There is no file libbqpd.a in LIB_DIR=${LIB_DIR}"
+        echo "LIB_DIR must be the full path of the directory that has it."
+    else
+        echo "bqpd has no compiled BQPD library for your platform, ${PLATFORM}."
+    fi
+    echo ""
+    echo "The package includes the library, with nothing else to install, for"
+    echo "  macOS (arm64, x86_64), Linux (x86_64, aarch64) and Windows (x86_64)."
+    echo ""
+    echo "BQPD cannot be compiled here, because its source is not public. Compiled"
+    echo "libraries for more platforms are at"
+    echo "  https://github.com/leyffer/BQPD_jll.jl/releases"
+    echo "among them FreeBSD, 32-bit Linux and Windows, and Linux on ARM, POWER and"
+    echo "RISC-V. There is none for Windows on arm64 or for WebAssembly. To use one:"
+    echo "  1. download BQPD.v1.0.0.<your platform>-libgfortran5.tar.gz and unpack it;"
+    echo "  2. install with the full path of its directory 'lib':"
+    echo "     R CMD INSTALL --configure-vars='LIB_DIR=/path/to/lib' bqpd"
+    echo ""
+    echo "The package Uno also works without bqpd: it then uses HiGHS."
+    echo "------------------------------------------------------------------------"
     exit 1
 fi
 echo "BQPD library: ${FOUND}"
